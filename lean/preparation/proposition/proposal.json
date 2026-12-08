@@ -1,0 +1,112 @@
+{
+  "clauses": [
+    {
+      "excerpt": "where $q$ is prime, $q\\equiv s\\equiv 1\\pmod 4$, $m$ is a positive integer, and $\\gcd(q,m)=1$. Both parities of $m$ are allowed.",
+      "id": "euler-form",
+      "lean_fragment": "∃ q s m : ℕ, q.Prime ∧ q % 4 = 1 ∧ s % 4 = 1 ∧ 0 < m ∧\n    Nat.Coprime q m ∧ n = q ^ s * m ^ 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A positive integer $n$ is pseudoperfect if a subset $S_0$ of its positive proper divisors sums to $n$.",
+      "id": "pseudoperfect",
+      "lean_fragment": "∃ S₀ : Finset ℕ, S₀ ⊆ n.properDivisors ∧ ∑ d ∈ S₀, d = n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A(S,n)=\\sum_{d\\in S}\\frac{d}{2n}\\log\\varphi(d)",
+      "id": "weighted-a",
+      "lean_fragment": "∑ d ∈ S, ((d : ℝ) / (2 * n)) * Real.log (Nat.totient d)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "C(S,n)=\\log\\!\\left(\\sum_{d\\in S}\\frac{\\varphi(n/d)}{2d}\\right).",
+      "id": "weighted-c",
+      "lean_fragment": "Real.log (∑ d ∈ S, (Nat.totient (n / d) : ℝ) / (2 * d))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The condition $D_1$ holds for $n$ if $n$ is pseudoperfect and there exists a subset $S_1$ of its positive divisors with $\\sum_{d\\in S_1} d=2n$ and $A(S_1,n)\\le C(S_1,n)$.",
+      "id": "d1",
+      "lean_fragment": "Pseudoperfect n ∧ ∃ S₁ : Finset ℕ, S₁ ⊆ n.divisors ∧\n    ∑ d ∈ S₁, d = 2 * n ∧ weightA S₁ n ≤ weightC S₁ n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Each integer is counted once.",
+      "id": "count",
+      "lean_fragment": "(@Finset.filter ℕ (fun n => EulerForm n ∧ D1 n)\n    (fun n => Classical.propDecidable (EulerForm n ∧ D1 n)) (Icc 1 X)).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Here strong means $E_{D_1}(x)/E(x)\\to 0$ as $x\\to\\infty$, and weak means the same ratio tends to $1$.",
+      "id": "limit",
+      "lean_fragment": "Tendsto (fun X : ℕ => (eulerD1Count X : ℝ) / eulerCount X) atTop (𝓝 0)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-48b6c4b0120cab42e63251c7362840faabb30b31",
+  "reading": {
+    "en": {
+      "contribution": "Fixes the strong-property answer to Question 45, preserving the independent pseudoperfect condition and the arbitrary weighted witness. The exact source-matching limit is the target.",
+      "credit": "Tim McCormack and Joshua Zelinsky posed Question 46 in arXiv:2312.11661v1 (2023), renumbered Question 45 in v4 (2026). The strong/weak framework is due to Joshua Zelinsky (2021). AlyciaBHZ (Wenlin Zhang), trureturing PR #31779, supplies the complete strong-direction formal result at the fixed revision.",
+      "motivation": "Every odd perfect number is pseudoperfect and has the full divisor set as an S1 witness by equations (12)–(14) and weighted AM–GM. The relative density measures the restriction on Euler candidates.",
+      "statement": "Let $E$ be the set of positive integers of the form $q^s m^2$, where $q$ is prime, $q\\equiv s\\equiv 1\\pmod 4$, $m$ is a positive integer, and $\\gcd(q,m)=1$. Both parities of $m$ are allowed. For $x\\ge 1$, let $E(x)$ count the elements of $E$ at most $x$, and let $E_{D_1}(x)$ count those that satisfy $D_1$. Each integer is counted once.\n\nA positive integer $n$ is pseudoperfect if a subset $S_0$ of its positive proper divisors sums to $n$. For a set $S$ of positive divisors of $n$, write $\\varphi$ for Euler’s totient function and define\n\n$$\nA(S,n)=\\sum_{d\\in S}\\frac{d}{2n}\\log\\varphi(d),\\qquad\nC(S,n)=\\log\\!\\left(\\sum_{d\\in S}\\frac{\\varphi(n/d)}{2d}\\right).\n$$\n\nThe condition $D_1$ holds for $n$ if $n$ is pseudoperfect and there exists a subset $S_1$ of its positive divisors with $\\sum_{d\\in S_1} d=2n$ and $A(S_1,n)\\le C(S_1,n)$. The $S_1$ witness may include $n$ and may omit $1$, and closure under $d\\mapsto n/d$ is optional.\n\nIs $D_1$ a strong property, a weak property, or neither? Here strong means $E_{D_1}(x)/E(x)\\to 0$ as $x\\to\\infty$, and weak means the same ratio tends to $1$. The Lean target asks for the strong direction, with natural-number cutoffs. Taking floors gives the same limit for real cutoffs.",
+      "title": "McCormack–Zelinsky Question 45 on the relative density of the weighted totient condition D1 among Euler forms"
+    },
+    "zh": {
+      "contribution": "固定第45问的强性质方向，保留独立的伪完全数条件及任意符合加权不等式的 S1 见证。",
+      "credit": "Tim McCormack 与 Joshua Zelinsky 于2023年 v1 第46问提出，2026年 v4 编为第45问。强弱性质框架出自 Joshua Zelinsky 2021 年论文。trureturing 的 AlyciaBHZ（Wenlin Zhang）在 PR #31779 完成强性质方向的形式化。",
+      "motivation": "奇完全数可取全部正因子为 S1 见证，式 (12)–(14) 与加权算术几何均值不等式保证 D1。相对密度衡量它对欧拉形式候选的限制程度。",
+      "statement": "设 $E$ 为所有形如 $q^s m^2$ 的正整数，其中 $q$ 为素数，$q\\equiv s\\equiv 1\\pmod 4$，$m$ 为正整数，且 $\\gcd(q,m)=1$。$m$ 可奇可偶。对 $x\\ge 1$，以 $E(x)$ 表示 $E$ 中不超过 $x$ 的整数个数，以 $E_{D_1}(x)$ 表示其中满足 $D_1$ 的整数个数。每个整数只计一次。\n\n若正整数 $n$ 有一个正真因子子集 $S_0$，其元素之和为 $n$，则称 $n$ 为伪完全数。对 $n$ 的正因子子集 $S$，记 $\\varphi$ 为欧拉函数，并定义\n\n$$\nA(S,n)=\\sum_{d\\in S}\\frac{d}{2n}\\log\\varphi(d),\\qquad\nC(S,n)=\\log\\!\\left(\\sum_{d\\in S}\\frac{\\varphi(n/d)}{2d}\\right).\n$$\n\n若 $n$ 是伪完全数，且存在一个正因子子集 $S_1$ 满足 $\\sum_{d\\in S_1}d=2n$ 及 $A(S_1,n)\\le C(S_1,n)$，则称 $n$ 满足 $D_1$。$S_1$ 可以包含 $n$，可以不含 $1$，也可以不在 $d\\mapsto n/d$ 下封闭。\n\n$D_1$ 是强性质、弱性质，还是两者皆非？若 $x\\to\\infty$ 时 $E_{D_1}(x)/E(x)\\to 0$，则为强性质。若该比值趋于 $1$，则为弱性质。Lean 目标固定强性质这一方向，以自然数为计数上界。实数上界向下取整后得到同一极限。",
+      "title": "McCormack–Zelinsky 问题 45：加权欧拉函数条件 D1 在欧拉形式整数中的相对密度"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-014154-C98C-McCormackZelinsky45EulerFormWeightedTotientDensity",
+  "review_scope": {
+    "boundary_cases": "s=1; m even or odd; optional inclusion of n and 1 in S1; equality A=C allowed; counting interval excludes zero.",
+    "correspondence": {
+      "conclusion": "Convergence of E_D1(X)/E(X) to zero, the strong answer. Real cutoffs are equivalent via floors.",
+      "correspondence": "The registered fixed byte-identical Target.lean and bilingual statement encode the cited definitions and strong direction, with no extra hypotheses. Every positive divisor yields exact n/d and positive totient.",
+      "definitions": "p. 5 S0 and S1, p. 14 eqs. (12),(14), p. 18 Euler set and counts, p. 19 D1 and relative limits; each matches its Lean definition.",
+      "hypotheses": "Positive n counted once, q prime, q and s ≡1 mod 4, positive m coprime to q, both parities allowed. Independent S0; S1 subset of divisors with sum 2n and A≤C.",
+      "reviewer": "site-review--4q4WPwNPPNrP5cg7sFlhWA6m6uTPtMAsKUJF2OoWUM",
+      "scope": "Q43 ordinary density on all positive integers; Q44 relative density of complementary-closed strongly pseudoperfect integers; Q45 weighted inequality with independent pseudoperfect requirement. Q34 asks A>C in an individual odd primitive non-deficient example. The target addresses all Euler forms for Q45.",
+      "source_statement": "arXiv:2312.11661v4 §4 Q45, printed p. 19, asks whether D1 is strong, weak or neither. v1 Q46 has the same wording. Frozen English and Chinese statements match the registered readings."
+    },
+    "dependencies": "Frozen target imports Mathlib alone. The pinned trureturing proof has the same D1 and Euler predicates and same mathematical counts. Local target digest and manuscript digest verified against registry.",
+    "domains": "Positive integers and finite divisor sets, natural X with real-valued quotient and real log. Finite initial zero denominators do not affect convergence.",
+    "nonvacuity": "5 is an Euler form, so E(X) is positive for X≥5. The set is infinite, including 5*m² for positive m coprime to 5. Weighted witnesses are genuine finite sets.",
+    "preparer": "site-publication-48b6c4b0120cab42e63251c7362840faabb30b31",
+    "reviewer": "site-review--4q4WPwNPPNrP5cg7sFlhWA6m6uTPtMAsKUJF2OoWUM",
+    "source_sha256": "dcf21187ed00320664ded01b29da961a74093217807932bc99e045e01fd654c7",
+    "target_digest": "97651285f0781339eaa3f00259cab56f91adcd52b9c7b1141e876d39d2b7a678"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Tim McCormack",
+      "Joshua Zelinsky"
+    ],
+    "locator": "arXiv:2312.11661v4 (2026-09-14), v4, §4, Question 45 and the preceding definition of D1, p. 19. Euler forms and relative density, pp. 18–19. The divisor subsets S0 and S1, p. 5. Equations (12) and (14), p. 14.",
+    "path": "README.md",
+    "prior_credit": "Tim McCormack and Joshua Zelinsky posed the classification in v1 in 2023. The v4 paper leaves the classification open. The earlier relative-density framework is due to Joshua Zelinsky (Integers 21, 2021, #A76). Audrey Wang and Joshua Zelinsky study strongly pseudoperfect numbers with a complement-closed divisor set. The complete strong-property direction for D1 is formalized in trureturing by AlyciaBHZ (PR #31779), using a prime-divisor obstruction and relative counting bounds.",
+    "revision": "48b6c4b0120cab42e63251c7362840faabb30b31",
+    "sha256": "dcf21187ed00320664ded01b29da961a74093217807932bc99e045e01fd654c7"
+  },
+  "source_digest": "dcf21187ed00320664ded01b29da961a74093217807932bc99e045e01fd654c7",
+  "sources": {
+    "README.md": {
+      "sha256": "dcf21187ed00320664ded01b29da961a74093217807932bc99e045e01fd654c7"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-!\nDefinitions adapted from trureturing (Apache-2.0), revision\n5946c2135a8058501e3e5253290a7f766ae1443c.\n-/\n\nopen Finset Filter\nopen scoped BigOperators Topology\n\n/-- A positive integer is pseudoperfect if a subset of its proper divisors sums to it.\nThe counting interval in the target restricts this predicate to positive integers. -/\ndef McCormackZelinskyQ45.Pseudoperfect (n : ℕ) : Prop :=\n  ∃ S₀ : Finset ℕ, S₀ ⊆ n.properDivisors ∧ ∑ d ∈ S₀, d = n\n\n/-- The weighted logarithmic totient mean, equation (12). -/\nnoncomputable def McCormackZelinskyQ45.weightA (S : Finset ℕ) (n : ℕ) : ℝ :=\n  ∑ d ∈ S, ((d : ℝ) / (2 * n)) * Real.log (Nat.totient d)\n\n/-- The logarithm of the complementary totient sum, equation (14). -/\nnoncomputable def McCormackZelinskyQ45.weightC (S : Finset ℕ) (n : ℕ) : ℝ :=\n  Real.log (∑ d ∈ S, (Nat.totient (n / d) : ℝ) / (2 * d))\n\nopen McCormackZelinskyQ45 in\ndef McCormackZelinskyQ45.D1 (n : ℕ) : Prop :=\n  Pseudoperfect n ∧ ∃ S₁ : Finset ℕ, S₁ ⊆ n.divisors ∧\n    ∑ d ∈ S₁, d = 2 * n ∧ weightA S₁ n ≤ weightC S₁ n\n\n/-- Euler forms as defined in the source. The positive square factor may be even or odd. -/\ndef McCormackZelinskyQ45.EulerForm (n : ℕ) : Prop :=\n  ∃ q s m : ℕ, q.Prime ∧ q % 4 = 1 ∧ s % 4 = 1 ∧ 0 < m ∧\n    Nat.Coprime q m ∧ n = q ^ s * m ^ 2\n\nopen McCormackZelinskyQ45 in\nnoncomputable def McCormackZelinskyQ45.eulerCount (X : ℕ) : ℕ :=\n  (@Finset.filter ℕ EulerForm (fun n => Classical.propDecidable (EulerForm n)) (Icc 1 X)).card\n\nopen McCormackZelinskyQ45 in\nnoncomputable def McCormackZelinskyQ45.eulerD1Count (X : ℕ) : ℕ :=\n  (@Finset.filter ℕ (fun n => EulerForm n ∧ D1 n)\n    (fun n => Classical.propDecidable (EulerForm n ∧ D1 n)) (Icc 1 X)).card\n\nopen McCormackZelinskyQ45 in\n/-- Question 45, the strong-property direction of the classification. -/\ndef wishpool_target_prop : Prop :=\n  Tendsto (fun X : ℕ => (eulerD1Count X : ℝ) / eulerCount X) atTop (𝓝 0)\n",
+    "state": "preparing",
+    "target_digest": "97651285f0781339eaa3f00259cab56f91adcd52b9c7b1141e876d39d2b7a678"
+  },
+  "target_id": "proposition"
+}

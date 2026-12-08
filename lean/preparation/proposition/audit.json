@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "s=1,m=1 yields each prime 1 mod 4 and includes q=5. Even m is permitted.",
+      "clause": "euler-form",
+      "conclusion": "Exactly the Euler candidate population E on pp. 18–19.",
+      "definitions": "EulerForm uses natural prime, congruences, coprimality and exact product.",
+      "dependencies": "Nat.Prime, Nat.Coprime and natural exponentiation from Mathlib.",
+      "hypotheses": "s % 4 = 1 implies s positive. m is positive and either parity is allowed.",
+      "nonvacuity": "The Euler forms 5 and 20 occur with s=1 and m=1,2 respectively, both coprime to q=5.",
+      "quantifiers": "Existential q,s,m for each positive n.",
+      "scope_and_credit": "McCormack and Zelinsky v4 p. 18, with framework credited to Zelinsky 2021.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n=0 the predicate may be true, but zero is excluded from both counts.",
+      "clause": "pseudoperfect",
+      "conclusion": "The sum of the chosen proper-divisor subset equals the positive integer n; this establishes pseudoperfection.",
+      "definitions": "Nat.properDivisors supplies the positive proper divisors of positive n.",
+      "dependencies": "Mathlib finite sets, natural proper divisors, sums.",
+      "hypotheses": "Positive n is ensured by Icc 1 X in the density target.",
+      "nonvacuity": "The number 6 has the proper-divisor subset {1,2,3} whose sum is 6.",
+      "quantifiers": "Existence of an independent finite subset S0.",
+      "scope_and_credit": "§2 p. 5; the source defines S0 separately from S1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For d=1 the factor phi(1)=1 so its logarithmic term vanishes; positive n keeps the weight defined.",
+      "clause": "weighted-a",
+      "conclusion": "Equation (12) is transcribed exactly.",
+      "definitions": "Weight d/(2n) and log of Euler totient, interpreted in the reals.",
+      "dependencies": "Mathlib Nat.totient, Real.log and finite sums.",
+      "hypotheses": "Positive n and positive divisors ensure denominator and totient positive.",
+      "nonvacuity": "Any positive divisor has positive totient.",
+      "quantifiers": "For each finite divisor subset S, the sum includes exactly one term for every d in S.",
+      "scope_and_credit": "McCormack and Zelinsky v4 p. 14, eq. (12).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "S can omit 1; no complementary closure required.",
+      "clause": "weighted-c",
+      "conclusion": "Equation (14) holds with the log outside the sum.",
+      "definitions": "Complementary divisor n/d is exact natural division, quotient by 2d is real.",
+      "dependencies": "Mathlib Nat.totient and Real.log.",
+      "hypotheses": "S subset of divisors and sum 2n for positive n imply nonempty S and positive logarithm argument.",
+      "nonvacuity": "For positive n and valid S1 each term is positive.",
+      "quantifiers": "Finite sum over every d in S followed by real log.",
+      "scope_and_credit": "McCormack and Zelinsky v4 p. 14, eq. (14).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Includes equality, arbitrary witness including or omitting 1 or n; A>C is the separate Q34 direction.",
+      "clause": "d1",
+      "conclusion": "Predicate D1 of §4, preceding Question 45.",
+      "definitions": "D1 is precisely the pseudoperfect conjunct and the arbitrary S1 condition.",
+      "dependencies": "Pseudoperfect, weightA, weightC, Nat.divisors.",
+      "hypotheses": "Sum 2n, positive divisor subset, A≤C. No membership constraint for 1 or n, and no complementary symmetry constraint.",
+      "nonvacuity": "6 with all divisors as S1 satisfies both requirements via weighted AM–GM and divisor symmetry.",
+      "quantifiers": "Independent pseudoperfect witness and existential S1 satisfying the weighted inequality.",
+      "scope_and_credit": "§2 p. 5, eqs. (12),(14) p. 14, §4 p. 19. Q44 uses complementary closure; Q45 uses an independent existential weighted condition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At X<5 the denominator is zero; eventual positivity suffices.",
+      "clause": "count",
+      "conclusion": "Numerator E_D1(X), denominator E(X).",
+      "definitions": "Finset.card of filtered Icc retains integers once, independent of their representations.",
+      "dependencies": "Mathlib Finset.Icc, filter, card, classical decidability.",
+      "hypotheses": "X natural; both predicates use classical decidability.",
+      "nonvacuity": "E(X)≥1 for X≥5, using n=5.",
+      "quantifiers": "For every X, count all n in the inclusive positive interval satisfying E and D1; E count uses the same interval with EulerForm alone.",
+      "scope_and_credit": "p. 18 definition of S(x), p. 19 E_S.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Finite zero denominators have no effect on the limit.",
+      "clause": "limit",
+      "conclusion": "Strong direction of Q45 is fixed: ratio tends to 0. Uniqueness of limits excludes weak and neither when established.",
+      "definitions": "Real quotient of two finite cardinalities and convergence in the real topology.",
+      "dependencies": "Mathlib Filter.Tendsto, real topology and the two counts.",
+      "hypotheses": "No added assumptions. Natural floors recover all real thresholds.",
+      "nonvacuity": "Denominator positive for X≥5; E unbounded since it contains e.g. 5*m² with gcd(5,m)=1.",
+      "quantifiers": "Limit over all natural cutoffs X tending to infinity.",
+      "scope_and_credit": "p. 19 Q45; trureturing PR #31779 theorem 1.6 / WeightedTotientEulerDensity.result at pinned revision 5946c2135a8058501e3e5253290a7f766ae1443c addresses exactly this direction.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "280e621858963537d19b99645dc5baf01fd2186bb033aa71228f0832918629cf",
+  "repository": "lean4human/L4H-20261208-014154-C98C-McCormackZelinsky45EulerFormWeightedTotientDensity",
+  "reviewer_operation": "site-review--4q4WPwNPPNrP5cg7sFlhWA6m6uTPtMAsKUJF2OoWUM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Compared PDF v4 pp. 5, 14, 18–19, v1 Q46 HTML, frozen README at 48b6c4b0120cab42e63251c7362840faabb30b31, registered bilingual readings and actual Target.lean, and fixed upstream dossier and theorem. The independent S0 requirement, S1 sum, weighted φ definitions, Euler domain, inclusive set counts and strong limit are all present. The explicit strong direction is a legitimate answer to the classification. Q43 and Q44 are distinct catalog candidates. No missing source condition identified.",
+  "source_digest": "dcf21187ed00320664ded01b29da961a74093217807932bc99e045e01fd654c7",
+  "target_id": "proposition"
+}
