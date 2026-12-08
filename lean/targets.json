@@ -24,6 +24,30 @@
           "value": "对奇完全数，取全部正因子为加权条件的见证即可得到 D1。该相对密度衡量这一必要条件能在多大程度上缩小奇完全数的欧拉形式候选集合。"
         }
       },
+      "review": {
+        "boundary_cases": "s=1; m even or odd; optional inclusion of n and 1 in S1; equality A=C allowed; counting interval excludes zero.",
+        "correspondence": {
+          "conclusion": "Convergence of E_D1(X)/E(X) to zero, the strong answer. Real cutoffs are equivalent via floors.",
+          "correspondence": "The registered fixed byte-identical Target.lean and bilingual statement encode the cited definitions and strong direction, with no extra hypotheses. Every positive divisor yields exact n/d and positive totient.",
+          "definitions": "p. 5 S0 and S1, p. 14 eqs. (12),(14), p. 18 Euler set and counts, p. 19 D1 and relative limits; each matches its Lean definition.",
+          "hypotheses": "Positive n counted once, q prime, q and s ≡1 mod 4, positive m coprime to q, both parities allowed. Independent S0; S1 subset of divisors with sum 2n and A≤C.",
+          "reviewer": "site-review--4q4WPwNPPNrP5cg7sFlhWA6m6uTPtMAsKUJF2OoWUM",
+          "scope": "Q43 ordinary density on all positive integers; Q44 relative density of complementary-closed strongly pseudoperfect integers; Q45 weighted inequality with independent pseudoperfect requirement. Q34 asks A>C in an individual odd primitive non-deficient example. The target addresses all Euler forms for Q45.",
+          "source_statement": "arXiv:2312.11661v4 §4 Q45, printed p. 19, asks whether D1 is strong, weak or neither. v1 Q46 has the same wording. Frozen English and Chinese statements match the registered readings."
+        },
+        "dependencies": "Frozen target imports Mathlib alone. The pinned trureturing proof has the same D1 and Euler predicates and same mathematical counts. Local target digest and manuscript digest verified against registry.",
+        "domains": "Positive integers and finite divisor sets, natural X with real-valued quotient and real log. Finite initial zero denominators do not affect convergence.",
+        "evidence": {
+          "audit_sha256": "62793db41b605fd3ac4c953071d64ec22c59ed0993823816c734c4e03ef9e8ea",
+          "owner_pull_request": 1,
+          "proposal_sha256": "280e621858963537d19b99645dc5baf01fd2186bb033aa71228f0832918629cf"
+        },
+        "nonvacuity": "5 is an Euler form, so E(X) is positive for X≥5. The set is infinite, including 5*m² for positive m coprime to 5. Weighted witnesses are genuine finite sets.",
+        "preparer": "site-publication-48b6c4b0120cab42e63251c7362840faabb30b31",
+        "reviewer": "site-review--4q4WPwNPPNrP5cg7sFlhWA6m6uTPtMAsKUJF2OoWUM",
+        "source_sha256": "dcf21187ed00320664ded01b29da961a74093217807932bc99e045e01fd654c7",
+        "target_digest": "97651285f0781339eaa3f00259cab56f91adcd52b9c7b1141e876d39d2b7a678"
+      },
       "source": {
         "authors": [
           "Tim McCormack",
@@ -35,7 +59,7 @@
         "revision": "48b6c4b0120cab42e63251c7362840faabb30b31",
         "sha256": "dcf21187ed00320664ded01b29da961a74093217807932bc99e045e01fd654c7"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "97651285f0781339eaa3f00259cab56f91adcd52b9c7b1141e876d39d2b7a678"
     }
   }
