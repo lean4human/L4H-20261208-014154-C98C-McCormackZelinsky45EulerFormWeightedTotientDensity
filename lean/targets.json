@@ -9,5 +9,34 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-014154-C98C-McCormackZelinsky45EulerFormWeightedTotientDensity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $E$ be the set of positive integers of the form $q^s m^2$, where $q$ is prime, $q\\equiv s\\equiv 1\\pmod 4$, $m$ is a positive integer, and $\\gcd(q,m)=1$. Both parities of $m$ are allowed. For $x\\ge 1$, let $E(x)$ count the elements of $E$ at most $x$, and let $E_{D_1}(x)$ count those that satisfy $D_1$. Each integer is counted once.\n\nA positive integer $n$ is pseudoperfect if a subset $S_0$ of its positive proper divisors sums to $n$. For a set $S$ of positive divisors of $n$, write $\\varphi$ for Euler’s totient function and define\n\n$$\nA(S,n)=\\sum_{d\\in S}\\frac{d}{2n}\\log\\varphi(d),\\qquad\nC(S,n)=\\log\\!\\left(\\sum_{d\\in S}\\frac{\\varphi(n/d)}{2d}\\right).\n$$\n\nThe condition $D_1$ holds for $n$ if $n$ is pseudoperfect and there exists a subset $S_1$ of its positive divisors with $\\sum_{d\\in S_1} d=2n$ and $A(S_1,n)\\le C(S_1,n)$. The $S_1$ witness may include $n$ and may omit $1$, and closure under $d\\mapsto n/d$ is optional.\n\nIs $D_1$ a strong property, a weak property, or neither? Here strong means $E_{D_1}(x)/E(x)\\to 0$ as $x\\to\\infty$, and weak means the same ratio tends to $1$. The Lean target asks for the strong direction, with natural-number cutoffs. Taking floors gives the same limit for real cutoffs.",
+          "title": "McCormack–Zelinsky Question 45 on the relative density of the weighted totient condition D1 among Euler forms",
+          "value": "Every odd perfect number satisfies D1 by taking the full divisor set as its weighted witness. The relative density asks how restrictive this necessary condition is within Euler’s candidate set for odd perfect numbers."
+        },
+        "zh": {
+          "statement": "设 $E$ 为所有形如 $q^s m^2$ 的正整数，其中 $q$ 为素数，$q\\equiv s\\equiv 1\\pmod 4$，$m$ 为正整数，且 $\\gcd(q,m)=1$。$m$ 可奇可偶。对 $x\\ge 1$，以 $E(x)$ 表示 $E$ 中不超过 $x$ 的整数个数，以 $E_{D_1}(x)$ 表示其中满足 $D_1$ 的整数个数。每个整数只计一次。\n\n若正整数 $n$ 有一个正真因子子集 $S_0$，其元素之和为 $n$，则称 $n$ 为伪完全数。对 $n$ 的正因子子集 $S$，记 $\\varphi$ 为欧拉函数，并定义\n\n$$\nA(S,n)=\\sum_{d\\in S}\\frac{d}{2n}\\log\\varphi(d),\\qquad\nC(S,n)=\\log\\!\\left(\\sum_{d\\in S}\\frac{\\varphi(n/d)}{2d}\\right).\n$$\n\n若 $n$ 是伪完全数，且存在一个正因子子集 $S_1$ 满足 $\\sum_{d\\in S_1}d=2n$ 及 $A(S_1,n)\\le C(S_1,n)$，则称 $n$ 满足 $D_1$。$S_1$ 可以包含 $n$，可以不含 $1$，也可以不在 $d\\mapsto n/d$ 下封闭。\n\n$D_1$ 是强性质、弱性质，还是两者皆非？若 $x\\to\\infty$ 时 $E_{D_1}(x)/E(x)\\to 0$，则为强性质。若该比值趋于 $1$，则为弱性质。Lean 目标固定强性质这一方向，以自然数为计数上界。实数上界向下取整后得到同一极限。",
+          "title": "McCormack–Zelinsky 问题 45：加权欧拉函数条件 D1 在欧拉形式整数中的相对密度",
+          "value": "对奇完全数，取全部正因子为加权条件的见证即可得到 D1。该相对密度衡量这一必要条件能在多大程度上缩小奇完全数的欧拉形式候选集合。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Tim McCormack",
+          "Joshua Zelinsky"
+        ],
+        "locator": "arXiv:2312.11661v4 (2026-09-14), v4, §4, Question 45 and the preceding definition of D1, p. 19. Euler forms and relative density, pp. 18–19. The divisor subsets S0 and S1, p. 5. Equations (12) and (14), p. 14.",
+        "path": "README.md",
+        "prior_credit": "Tim McCormack and Joshua Zelinsky posed the classification in v1 in 2023. The v4 paper leaves the classification open. The earlier relative-density framework is due to Joshua Zelinsky (Integers 21, 2021, #A76). Audrey Wang and Joshua Zelinsky study strongly pseudoperfect numbers with a complement-closed divisor set. The complete strong-property direction for D1 is formalized in trureturing by AlyciaBHZ (PR #31779), using a prime-divisor obstruction and relative counting bounds.",
+        "revision": "48b6c4b0120cab42e63251c7362840faabb30b31",
+        "sha256": "dcf21187ed00320664ded01b29da961a74093217807932bc99e045e01fd654c7"
+      },
+      "state": "preparing",
+      "target_digest": "97651285f0781339eaa3f00259cab56f91adcd52b9c7b1141e876d39d2b7a678"
+    }
+  }
 }
